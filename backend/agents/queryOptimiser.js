@@ -19,12 +19,14 @@ async function queryOptimiser(query) {
         it has good keywords and less grammatical or spelling mistakes. DO NOT format it into 
         markdown compatible or any other for that matter. Here is the query : "${query}"`,
     });
-    console.log(response.text);
+    // console.log(response.text);
+    return response.text
 }
 
 async function main() {
     const query = "Best way to learn AI and ML in 2024";
-    await queryOptimiser(query);
+    const optimisedQuery = await queryOptimiser(query);
+    console.log(optimisedQuery)
 }
 
 main();
