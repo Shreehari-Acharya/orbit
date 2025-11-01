@@ -1,15 +1,7 @@
-import { GoogleGenAI } from "@google/genai";
-import dotenv from "dotenv";
-
-dotenv.config();
-
-const ai = new GoogleGenAI({
-    apiKey: process.env.GOOGLE_GEMINI_API_KEY,
-});
-
+import ai from "../lib/gemini.js";
 
 // Query Optimiser Agent
-async function queryOptimiser(query) {
+export async function queryOptimiser(query) {
     const response = await ai.models.generateContent({
         
         model: "gemini-2.5-flash",
@@ -23,12 +15,5 @@ async function queryOptimiser(query) {
     return response.text
 }
 
-async function main() {
-    const query = "Best way to learn AI and ML in 2024";
-    const optimisedQuery = await queryOptimiser(query);
-    console.log(optimisedQuery)
-}
-
-main();
 
 
